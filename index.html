@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Health Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 BMI Health Calculator</h1>
+            <p>Track your Body Mass Index and monitor your health journey</p>
+        </header>
+
+        <div class="calculator-container">
+            <!-- Input Section -->
+            <div class="input-section">
+                <h2>Calculate Your BMI</h2>
+                
+                <div class="input-group">
+                    <label for="weight">Weight (kg):</label>
+                    <input type="number" id="weight" placeholder="Enter weight in kg" min="20" max="300">
+                </div>
+
+                <div class="input-group">
+                    <label for="height">Height (cm):</label>
+                    <input type="number" id="height" placeholder="Enter height in cm" min="100" max="250">
+                </div>
+
+                <button id="calculate-btn" class="calculate-button">Calculate BMI</button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="bmi-result">
+                    <h3>Your BMI Result</h3>
+                    <div id="bmi-value" class="bmi-value">--</div>
+                    <div id="bmi-category" class="bmi-category">--</div>
+                    <div id="bmi-message" class="bmi-message"></div>
+                </div>
+
+                <!-- BMI Scale -->
+                <div class="bmi-scale">
+                    <div class="scale-item underweight">
+                        <span>Underweight</span>
+                        <span>&lt; 18.5</span>
+                    </div>
+                    <div class="scale-item normal">
+                        <span>Normal</span>
+                        <span>18.5 - 24.9</span>
+                    </div>
+                    <div class="scale-item overweight">
+                        <span>Overweight</span>
+                        <span>25 - 29.9</span>
+                    </div>
+                    <div class="scale-item obese">
+                        <span>Obese</span>
+                        <span>≥ 30</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section">
+            <h2>📊 Your BMI History</h2>
+            <div class="chart-container">
+                <canvas id="bmiChart"></canvas>
+            </div>
+            <div class="history-actions">
+                <button id="save-btn" class="save-button">Save Current BMI</button>
+                <button id="clear-btn" class="clear-button">Clear History</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>💡 <strong>BMI Categories:</strong> Underweight: &lt;18.5 | Normal: 18.5-24.9 | Overweight: 25-29.9 | Obese: ≥30</p>
+            <p>🔒 Your data is stored locally in your browser and is completely private</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
